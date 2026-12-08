@@ -191,7 +191,8 @@ void VoxelGrid_Update(VoxelGrid* obj, float deltaTime){
                 obj->voxels[i]->size.x = MoveToFloat(obj->voxels[i]->size.x, obj->voxels[i]->stretchTarget, 0.1f);
                 break;
             default: break;
-        }   
+        }
+        if (obj->voxels[i]->stretchTarget < 0.1f) obj->voxels[i]->stretchTarget = 0.1f;
 
         obj->voxels[i]->bb.min = Vector3Add(obj->voxels[i]->position,
             (Vector3){-obj->voxels[i]->size.x/2, -obj->voxels[i]->size.y/2, -obj->voxels[i]->size.z/2});
